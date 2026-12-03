@@ -1,0 +1,36 @@
+# Maven / Java
+target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Maven Wrapper downloads its launcher into this directory when needed.
+.mvn/wrapper/maven-wrapper.jar
+
+# Local IDE and editor state
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+application-local.properties
+application-*.local.properties
+
+# Local build/debug output
+compile_error.txt
+logs/
+out/
+build/
+dist/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db

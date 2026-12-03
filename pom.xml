@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PARENT: Spring Boot Starter Parent
+         Provides default configurations, dependency management,
+         and plugin management for Spring Boot applications.
+         ═══════════════════════════════════════════════════════════════ -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.3</version>
+        <relativePath/>
+    </parent>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PROJECT COORDINATES
+         ═══════════════════════════════════════════════════════════════ -->
+    <groupId>com.priceguard</groupId>
+    <artifactId>price-guard</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Price Guard</name>
+    <description>Price tracking and alerting application with smart recommendations</description>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PROPERTIES
+         ═══════════════════════════════════════════════════════════════ -->
+    <properties>
+        <java.version>21</java.version>
+        <jjwt.version>0.12.6</jjwt.version>
+        <lombok.version>1.18.38</lombok.version>
+    </properties>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         DEPENDENCIES
+         ═══════════════════════════════════════════════════════════════ -->
+    <dependencies>
+
+        <!-- ───────────────────────────────────────────────────────────
+             1. SPRING WEB
+             Provides embedded Tomcat server, Spring MVC, REST support,
+             @RestController, @RequestMapping, JSON serialization, etc.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             2. SPRING DATA JPA
+             Abstraction over Hibernate ORM. Provides repository pattern,
+             @Entity, @Repository, derived query methods, pagination,
+             and transaction management out of the box.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             3. SPRING SECURITY
+             Full authentication & authorization framework.
+             Provides filter chains, password encoding, CSRF protection,
+             session management, and integration points for JWT.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             4. VALIDATION (Jakarta Bean Validation + Hibernate Validator)
+             Enables @Valid, @NotBlank, @Email, @Size, @Min, @Max, etc.
+             on DTOs and entities. Automatically triggers validation
+             in @RequestBody parameters.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             5. POSTGRESQL DRIVER
+             JDBC driver that allows the application to connect to
+             a PostgreSQL database. Spring Boot auto-configures the
+             DataSource using application.properties settings.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             6. LOMBOK
+             Compile-time annotation processor that generates
+             boilerplate code: @Getter, @Setter, @Builder,
+             @NoArgsConstructor, @AllArgsConstructor, @Data, @Slf4j.
+             Keeps entity/DTO classes clean and concise.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             7. JWT (JSON Web Token) — JJWT Library
+             Three modules work together:
+             - jjwt-api:  Token builder/parser interfaces
+             - jjwt-impl: Runtime implementation (creates/parses JWTs)
+             - jjwt-jackson: JSON serializer for JWT claims using Jackson
+             Used for stateless authentication in REST APIs.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             8. SWAGGER / OPENAPI (SpringDoc)
+             Auto-generates interactive API documentation at /swagger-ui.
+             Scans @RestController endpoints and produces an OpenAPI 3
+             spec. Supports annotations like @Operation, @ApiResponse,
+             @Tag for richer documentation.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.8.4</version>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             9. SPRING BOOT DEVTOOLS
+             Enables automatic restart on code changes, LiveReload,
+             relaxed property binding, and enhanced development-time
+             logging. Disabled automatically in production JARs.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ───────────────────────────────────────────────────────────
+             10. SPRING BOOT TEST
+             Combines JUnit 5, Mockito, Spring Test, AssertJ, and
+             JSONassert. Provides @SpringBootTest, @WebMvcTest,
+             @DataJpaTest, and MockMvc for integration/unit testing.
+             ─────────────────────────────────────────────────────────── -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Spring Security Test utilities (@WithMockUser, etc.) -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         BUILD CONFIGURATION
+         ═══════════════════════════════════════════════════════════════ -->
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>frontend</directory>
+                <targetPath>static</targetPath>
+            </resource>
+        </resources>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!-- Exclude Lombok from the final JAR (compile-time only) -->
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
